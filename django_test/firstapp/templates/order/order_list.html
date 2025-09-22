@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">Все заказы</h1>
+
+    <div class="d-flex justify-content-end mb-3">
+        <a href="{% url 'order_create' %}" class="btn btn-success">
+            Создать заказ
+        </a>
+    </div>
+
+    {% if orders %}
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle text-center">
+                <thead class="table-primary">
+                    <tr>
+                        <th>№</th>
+                        <th>Пользователь</th>
+                        <th>Статус</th>
+                        <th>Итоговая сумма</th>
+                        <th>Дата заказа</th>
+                        <th>Адрес доставки</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>{{ order.pk }}</td>
+                            <td>{{ order.user.username }}</td>
+                            <td>{{ order.get_status_display }}</td>
+                            <td>{{ order.total }} ₽</td>
+                            <td>{{ order.order_date|date:"d.m.Y H:i" }}</td>
+                            <td>{{ order.delivery_address }}</td>
+                            <td>
+                                <a href="{% url 'order_detail' order.pk %}" class="btn btn-sm btn-info mb-1">Просмотр</a>
+                                <a href="{% url 'order_update' order.pk %}" class="btn btn-sm btn-warning mb-1">Редактировать</a>
+                                <a href="{% url 'order_delete' order.pk %}" class="btn btn-sm btn-danger mb-1">Удалить</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            Пока нет заказов.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

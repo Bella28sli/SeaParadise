@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Изображение товара -->
+        <div class="col-md-5">
+            {% if product.photo %}
+                <img src="{{ product.photo.url }}" alt="{{ product.title }}" class="img-fluid rounded shadow-sm">
+            {% endif %}
+        </div>
+
+        <!-- Основная информация -->
+        <div class="col-md-7">
+            <h1 class="fw-bold">{{ product.title }}</h1>
+            <p class="lead">{{ product.description }}</p>
+            <h3 class="text-primary">{{ product.price }} ₽</h3>
+            <p><strong>На складе:</strong> {{ product.stock_amount }}</p>
+            <p><strong>Тип товара:</strong> {{ product.get_type_display }}</p>
+
+            <a href="{% url 'product_list' %}" class="btn btn-secondary mt-3">← Назад к списку товаров</a>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- Детали по типу товара -->
+    {% if product.type == "animal" %}
+        {% with animal=product.animal %}
+        <h2>Детали животного</h2>
+        <ul class="list-group mb-3">
+            <li class="list-group-item"><strong>Семейство:</strong> {{ animal.family.title }}</li>
+            <li class="list-group-item"><strong>Продолжительность жизни:</strong> {{ animal.lifespan }} лет</li>
+            <li class="list-group-item"><strong>Максимальный размер:</strong> {{ animal.max_size }} см</li>
+            <li class="list-group-item"><strong>Темперамент:</strong> {{ animal.get_temperament_display }}</li>
+            <li class="list-group-item"><strong>Стайная рыба:</strong> {{ animal.is_schooling|yesno:"Да,Нет" }}</li>
+            <li class="list-group-item"><strong>pH:</strong> {{ animal.min_ph }} - {{ animal.max_ph }}</li>
+            <li class="list-group-item"><strong>Тип воды:</strong> {{ animal.get_water_display }}</li>
+        </ul>
+
+        <h3>Совместимость с другими рыбами</h3>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>С другим животным</th>
+                        <th>Совместимость</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for comp in animal.compatibility_from.all %}
+                    <tr>
+                        <td>{{ comp.animal2.product.title }}</td>
+                        <td>{{ comp.get_compatibility_display }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="2">Нет данных о совместимости</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endwith %}
+
+    {% elif product.type == "decor" %}
+        {% with decor=product.decor %}
+        <h2>Детали декора</h2>
+        <ul class="list-group">
+            <li class="list-group-item"><strong>Материал:</strong> {{ decor.get_material_display }}</li>
+            <li class="list-group-item"><strong>Размер:</strong> {{ decor.size }}</li>
+        </ul>
+        {% endwith %}
+
+    {% elif product.type == "equipment" %}
+        {% with equipment=product.equipment %}
+        <h2>Детали оборудования</h2>
+        <ul class="list-group">
+            <li class="list-group-item"><strong>Тип оборудования:</strong> {{ equipment.equipment_type.title }}</li>
+            <li class="list-group-item"><strong>Мощность:</strong> {{ equipment.wattage }} Вт</li>
+            <li class="list-group-item"><strong>Рекомендуемый объём аквариума:</strong> {{ equipment.recommended_tank_vol }} л</li>
+        </ul>
+        {% endwith %}
+
+    {% elif product.type == "fishtank" %}
+        {% with fishtank=product.fishtank %}
+        <h2>Детали аквариума</h2>
+        <ul class="list-group">
+            <li class="list-group-item"><strong>Объём:</strong> {{ fishtank.volume }} л</li>
+            <li class="list-group-item"><strong>Материал:</strong> {{ fishtank.get_material_display }}</li>
+            <li class="list-group-item"><strong>Форма:</strong> {{ fishtank.get_shape_display }}</li>
+        </ul>
+        {% endwith %}
+    {% endif %}
+
+
+    {% if request.user.is_authenticated %}
+        {% if request.user.is_staff %}
+        {% else %}
+            <form action="{% url 'basket_add' product.id %}" method="post" class="mt-3">
+                {% csrf_token %}
+                <div class="row g-2 align-items-center">
+                    <div class="col-auto">
+                        {{ form_basket.count }}
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">
+                            Добавить в корзину
+                        </button>
+                    </div>
+                </div>
+            </form>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

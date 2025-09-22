@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">Пользователь: {{ user.first_name }} {{ user.last_name }}</h2>
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>Логин:</strong> {{ user.login }}</li>
+                <li class="list-group-item"><strong>Роль:</strong> {{ user.role.title }}</li>
+                <li class="list-group-item"><strong>Имя:</strong> {{ user.first_name }}</li>
+                <li class="list-group-item"><strong>Фамилия:</strong> {{ user.last_name }}</li>
+            </ul>
+        </div>
+        <div class="card-footer">
+            <a href="{% url 'user_list' %}" class="btn btn-secondary">← Назад к списку пользователей</a>
+            <a href="{% url 'user_update' user.pk %}" class="btn btn-warning">Редактировать</a>
+            <a href="{% url 'user_delete' user.pk %}" class="btn btn-danger">Удалить</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

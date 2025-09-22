@@ -1,0 +1,87 @@
+<div class="card mb-4 p-3 shadow-sm">
+    <h5 class="mb-3">Фильтры</h5>
+    <form method="get">
+
+        <div class="mb-3">
+            <label class="form-label">Категория</label>
+            <select name="type" class="form-select" onchange="this.form.submit()">
+                <option value="all" {% if selected_type == "all" or not selected_type %}selected{% endif %}>Все</option>
+                <option value="animal" {% if selected_type == "animal" %}selected{% endif %}>Животное</option>
+                <option value="decor" {% if selected_type == "decor" %}selected{% endif %}>Декор</option>
+                <option value="equipment" {% if selected_type == "equipment" %}selected{% endif %}>Оборудование</option>
+                <option value="fishtank" {% if selected_type == "fishtank" %}selected{% endif %}>Аквариум</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Сортировка</label>
+            <select name="sort" class="form-select" onchange="this.form.submit()">
+                <option value="" {% if not sort %}selected{% endif %}>Без сортировки</option>
+                <option value="price_asc" {% if sort == "price_asc" %}selected{% endif %}>Цена ↑</option>
+                <option value="price_desc" {% if sort == "price_desc" %}selected{% endif %}>Цена ↓</option>
+            </select>
+        </div>
+
+        {% if selected_type == "animal" %}
+            <div class="mb-3">
+                <label class="form-label">Тип воды</label>
+                <select name="water" class="form-select" onchange="this.form.submit()">
+                    <option value="">Любой</option>
+                    <option value="fresh" {% if filters.water == "fresh" %}selected{% endif %}>Пресная</option>
+                    <option value="marine" {% if filters.water == "marine" %}selected{% endif %}>Морская</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Темперамент</label>
+                <select name="temperament" class="form-select" onchange="this.form.submit()">
+                    <option value="">Любой</option>
+                    <option value="peaceful" {% if filters.temperament == "peaceful" %}selected{% endif %}>Мирный</option>
+                    <option value="neutral" {% if filters.temperament == "neutral" %}selected{% endif %}>Нейтральный</option>
+                    <option value="aggressive" {% if filters.temperament == "aggressive" %}selected{% endif %}>Агрессивный</option>
+                </select>
+            </div>
+        {% elif selected_type == "fishtank" %}
+            <div class="mb-3">
+                <label class="form-label">Материал</label>
+                <select name="material" class="form-select" onchange="this.form.submit()">
+                    <option value="">Любой</option>
+                    <option value="glass" {% if filters.material == "glass" %}selected{% endif %}>Стекло</option>
+                    <option value="acrylic" {% if filters.material == "acrylic" %}selected{% endif %}>Акрил</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Форма</label>
+                <select name="shape" class="form-select" onchange="this.form.submit()">
+                    <option value="">Любая</option>
+                    <option value="rectangular" {% if filters.shape == "rectangular" %}selected{% endif %}>Прямоугольный</option>
+                    <option value="round" {% if filters.shape == "round" %}selected{% endif %}>Круглый</option>
+                    <option value="panoramic" {% if filters.shape == "panoramic" %}selected{% endif %}>Панорамный</option>
+                    <option value="corner" {% if filters.shape == "corner" %}selected{% endif %}>Угловой</option>
+                    <option value="else" {% if filters.shape == "else" %}selected{% endif %}>Другое</option>
+                </select>
+            </div>
+        {% elif selected_type == "equipment" %}
+            <div class="mb-3">
+                <label class="form-label">Тип оборудования</label>
+                <select name="equipment_type" class="form-select" onchange="this.form.submit()">
+                    <option value="">Любой</option>
+                    {% for eq in EquipmentType.objects.all %}
+                        <option value="{{ eq.id }}" {% if filters.equipment_type == eq.id|stringformat:"s" %}selected{% endif %}>{{ eq.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% elif selected_type == "decor" %}
+            <div class="mb-3">
+                <label class="form-label">Материал</label>
+                <select name="material" class="form-select" onchange="this.form.submit()">
+                    <option value="">Любой</option>
+                    <option value="plastic" {% if filters.material == "plastic" %}selected{% endif %}>Пластик</option>
+                    <option value="ceramic" {% if filters.material == "ceramic" %}selected{% endif %}>Керамика</option>
+                    <option value="wood" {% if filters.material == "wood" %}selected{% endif %}>Дерево</option>
+                    <option value="stone" {% if filters.material == "stone" %}selected{% endif %}>Камень</option>
+                    <option value="glass" {% if filters.material == "glass" %}selected{% endif %}>Стекло</option>
+                </select>
+            </div>
+        {% endif %}
+    </form>
+</div>

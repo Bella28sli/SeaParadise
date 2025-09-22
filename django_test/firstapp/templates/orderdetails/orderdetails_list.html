@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Детали заказов</h2>
+        <a href="{% url 'orderdetails_create' %}" class="btn btn-success">
+            Добавить детали заказа
+        </a>
+    </div>
+
+    {% if orderdetails %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">№ заказа</th>
+                        <th scope="col">Товар</th>
+                        <th scope="col">Количество</th>
+                        <th scope="col">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for detail in orderdetails %}
+                    <tr>
+                        <td>№{{ detail.order.pk }}</td>
+                        <td>{{ detail.product.title }}</td>
+                        <td>{{ detail.amount }}</td>
+                        <td>
+                            <a href="{% url 'orderdetails_update' detail.pk %}" class="btn btn-warning btn-sm me-1">
+                                Редактировать
+                            </a>
+                            <a href="{% url 'orderdetails_delete' detail.pk %}" class="btn btn-danger btn-sm">
+                                Удалить
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">Детали заказов отсутствуют.</div>
+    {% endif %}
+</div>
+
+{% endblock %}

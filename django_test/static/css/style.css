@@ -1,0 +1,58 @@
+body {
+      background-color: #f8fafc;
+      
+      font-family: "Segoe UI", sans-serif;
+    }
+header {
+      background: linear-gradient(135deg, #0d6efd, #0a58ca);
+      color: #fff;
+    }
+h1, h2, h3 {
+      font-weight: 600;
+    }
+.contact-info li {
+      margin-bottom: 0.6rem;
+    }
+.contact-card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+.form-control {
+      border-radius: 8px;
+    }
+footer {
+      background-color: #0d6efd;
+    }
+
+/* Общий стиль для обеих кнопок */
+.custom-arrow {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(31, 31, 31, 0.7); /* полупрозрачный тёмный фон */
+    border-radius: 50%; /* круглая кнопка */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Левая стрелка */
+.carousel-control-prev.custom-arrow::after {
+    content: '\276E'; /* символ Unicode «‹» */
+    font-size: 20px;
+    color: #FCF4E2; /* светлый цвет стрелки */
+}
+
+/* Правая стрелка */
+.carousel-control-next.custom-arrow::after {
+    content: '\276F'; /* символ Unicode «›» */
+    font-size: 20px;
+    color: #FCF4E2; /* светлый цвет стрелки */
+}
+
+/* Hover эффект */
+.custom-arrow:hover {
+    background-color: rgba(31, 31, 31, 0.9);
+}

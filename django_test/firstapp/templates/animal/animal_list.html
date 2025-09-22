@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between mb-3">
+        <h1>Все животные</h1>
+        <a href="{% url 'animal_create' %}" class="btn btn-primary">Добавить животное</a>
+    </div>
+    <div class="row">
+        {% for animal in animals %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                {% if animal.product.photo %}
+                <img src="{{ animal.product.photo.url }}" class="card-img-top" alt="{{ animal.product.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ animal.product.title }}</h5>
+                    <p class="card-text"><strong>Семейство:</strong> {{ animal.family.title }}</p>
+                    <p class="card-text"><strong>Размер:</strong> {{ animal.max_size }} см</p>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a href="{% url 'animal_detail' animal.pk %}" class="btn btn-secondary btn-sm">Подробнее</a>
+                    <div>
+                        <a href="{% url 'animal_update' animal.pk %}" class="btn btn-warning btn-sm">Ред.</a>
+                        <a href="{% url 'animal_delete' animal.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Животные не найдены.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

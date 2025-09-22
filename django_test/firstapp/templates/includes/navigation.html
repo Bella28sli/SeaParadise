@@ -1,0 +1,53 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">Sea Paradise</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Главная</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">О нас</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'contacts' %}">Контакты</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'faq' %}">FAQ</a></li>
+
+                {% if user.is_authenticated %}
+
+
+                    {% if user.is_staff %}
+                        <!-- Только для админа -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="entitiesDropdown" role="button" 
+                               data-bs-toggle="dropdown" aria-expanded="false">Сущности</a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="entitiesDropdown">
+                                <li><a class="dropdown-item" href="{% url 'product_list' %}">Товары</a></li>
+                                <li><a class="dropdown-item" href="{% url 'family_list' %}">Семейства рыб</a></li>
+                                <li><a class="dropdown-item" href="{% url 'animal_list' %}">Животные</a></li>
+                                <li><a class="dropdown-item" href="{% url 'animalcompatibility_list' %}">Совместимости</a></li>
+                                <li><a class="dropdown-item" href="{% url 'decor_list' %}">Декор</a></li>
+                                <li><a class="dropdown-item" href="{% url 'equipment_list' %}">Оборудование</a></li>
+                                <li><a class="dropdown-item" href="{% url 'equipmenttype_list' %}">Типы оборудования</a></li>
+                                <li><a class="dropdown-item" href="{% url 'fishtank_list' %}">Аквариумы</a></li>
+                                <li><a class="dropdown-item" href="{% url 'order_list' %}">Заказы</a></li>
+                                <li><a class="dropdown-item" href="{% url 'orderdetails_list' %}">Детали заказов</a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <!-- Только для авторизованных -->
+                        <li class="nav-item"><a class="nav-link" href="{% url 'catalog' %}">Каталог</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'basket_detail' %}">Корзина</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'order_user_list' %}">Мои заказы</a></li>
+                    {% endif %}
+
+                    <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Выйти</a></li>
+                {% else %}
+                    <!-- Для гостей -->
+                    <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">Регистрация</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Войти</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

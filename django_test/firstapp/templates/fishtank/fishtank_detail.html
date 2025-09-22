@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-sm mb-4">
+        {% if fishtank.product.photo %}
+        <img src="{{ fishtank.product.photo.url }}" class="card-img-top" alt="{{ fishtank.product.title }}">
+        {% endif %}
+        <div class="card-body">
+            <h2 class="fw-bold">{{ fishtank.product.title }}</h2>
+            <p><strong>Объём:</strong> {{ fishtank.volume }} л</p>
+            <p><strong>Материал:</strong> {{ fishtank.get_material_display }}</p>
+            <p><strong>Форма:</strong> {{ fishtank.get_shape_display }}</p>
+        </div>
+        <div class="d-flex justify-content-between">
+            <a href="{% url 'fishtank_update' fishtank.pk %}" class="btn btn-warning">Редактировать</a>
+            <a href="{% url 'fishtank_delete' fishtank.pk %}" class="btn btn-danger">Удалить</a>
+            <a href="{% url 'fishtank_list' %}" class="btn btn-secondary">Назад к списку</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

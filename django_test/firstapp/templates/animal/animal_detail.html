@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-sm mb-4">
+        {% if animal.product.photo %}
+        <img src="{{ animal.product.photo.url }}" class="card-img-top" alt="{{ animal.product.title }}">
+        {% endif %}
+        <div class="card-body">
+            <h2 class="fw-bold">{{ animal.product.title }}</h2>
+            <p><strong>Семейство:</strong> {{ animal.family.title }}</p>
+            <p><strong>Продолжительность жизни:</strong> {{ animal.lifespan }} лет</p>
+            <p><strong>Максимальный размер:</strong> {{ animal.max_size }} см</p>
+            <p><strong>Темперамент:</strong> {{ animal.get_temperament_display }}</p>
+            <p><strong>Стайная рыба:</strong> {{ animal.is_schooling|yesno:"Да,Нет" }}</p>
+            <p><strong>pH:</strong> {{ animal.min_ph }} - {{ animal.max_ph }}</p>
+            <p><strong>Тип воды:</strong> {{ animal.get_water_display }}</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header"><h3>Совместимость</h3></div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>С другим животным</th>
+                        <th>Совместимость</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for comp in animal.compatibility_from.all %}
+                    <tr>
+                        <td>{{ comp.animal2.product.title }}</td>
+                        <td>{{ comp.get_compatibility_display }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="2">Нет данных</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <a href="{% url 'animal_update' animal.pk %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'animal_delete' animal.pk %}" class="btn btn-danger">Удалить</a>
+        <a href="{% url 'animal_list' %}" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</div>
+{% endblock %}

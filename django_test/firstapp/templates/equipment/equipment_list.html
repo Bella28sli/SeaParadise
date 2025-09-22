@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between mb-3">
+        <h1>Все оборудование</h1>
+        <a href="{% url 'equipment_create' %}" class="btn btn-primary">Добавить оборудование</a>
+    </div>
+    <div class="row">
+        {% for eq in equipments %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                {% if eq.product.photo %}
+                <img src="{{ eq.product.photo.url }}" class="card-img-top" alt="{{ eq.product.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ eq.product.title }}</h5>
+                    <p class="card-text"><strong>Тип:</strong> {{ eq.equipment_type.title }}</p>
+                    <p class="card-text"><strong>Мощность:</strong> {{ eq.wattage }} Вт</p>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a href="{% url 'equipment_detail' eq.pk %}" class="btn btn-secondary btn-sm">Подробнее</a>
+                    <div>
+                        <a href="{% url 'equipment_update' eq.pk %}" class="btn btn-warning btn-sm">Ред.</a>
+                        <a href="{% url 'equipment_delete' eq.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Оборудование не найдено.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

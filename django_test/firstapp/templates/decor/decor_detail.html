@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-sm mb-4">
+        {% if decor.product.photo %}
+        <img src="{{ decor.product.photo.url }}" class="card-img-top" alt="{{ decor.product.title }}">
+        {% endif %}
+        <div class="card-body">
+            <h2 class="fw-bold">{{ decor.product.title }}</h2>
+            <p><strong>Материал:</strong> {{ decor.get_material_display }}</p>
+            <p><strong>Размер:</strong> {{ decor.size }}</p>
+        </div>
+        <div class="d-flex justify-content-between">
+            <a href="{% url 'decor_update' decor.pk %}" class="btn btn-warning">Редактировать</a>
+            <a href="{% url 'decor_delete' decor.pk %}" class="btn btn-danger">Удалить</a>
+            <a href="{% url 'decor_list' %}" class="btn btn-secondary">Назад к списку</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

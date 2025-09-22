@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% load static %}
+{% block title %}Контакты – Sea Paradise{% endblock %}
+
+{% block content %}
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-4 h-100">
+            <h3 class="mb-3 text-primary">Контакты</h3>
+            <ul class="list-unstyled mb-3">
+                <li><strong>📍 Адрес:</strong> г. Москва, ул. Морская, 15</li>
+                <li><strong>📞 Телефон:</strong> <a href="tel:+74951234567" class="text-decoration-none">+7 (495) 123-45-67</a></li>
+                <li><strong>✉️ Email:</strong> <a href="mailto:info@seaparadise.ru" class="text-decoration-none">info@seaparadise.ru</a></li>
+                <li><strong>🕒 Режим работы:</strong> Пн–Вс: 10:00–20:00</li>
+            </ul>
+            <div>
+                <a href="#" class="btn btn-outline-primary btn-sm me-2">VK</a>
+                <a href="#" class="btn btn-outline-primary btn-sm me-2">Telegram</a>
+                <a href="#" class="btn btn-outline-primary btn-sm">Instagram</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm p-3 mb-4">
+            <h3 class="mb-3 text-primary">Мы на карте</h3>
+            <div class="ratio ratio-16x9 rounded">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.239356246017!2d37.62039331593011!3d55.75396098055311!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x414abcd123456789%3A0x987654321!2z0JzQsNC70YvQuSDQn9Cw0YDQsNCy0L7Qug!5e0!3m2!1sru!2sru!4v1675781561000"
+                    allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm p-4">
+            <h3 class="mb-3 text-primary">Как добраться</h3>
+            <ul class="list-unstyled">
+                <li><strong>Ближайшее метро:</strong> «Арбатская», 10 минут пешком</li>
+                <li><strong>Общественный транспорт:</strong> остановка «Улица Морская», автобусы №12, №25</li>
+                <li><strong>На машине:</strong> рядом есть бесплатная парковка на 15 мест</li>
+                <li><strong>Доступность:</strong> оборудован пандус для колясок</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">Заказ №{{ order.id }}</h1>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Информация о заказе</h5>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>Пользователь:</strong> {{ order.user.first_name }} {{ order.user.last_name }}</li>
+                <li class="list-group-item"><strong>Статус:</strong> {{ order.get_status_display }}</li>
+                <li class="list-group-item"><strong>Итоговая сумма:</strong> {{ order.total }} ₽</li>
+                <li class="list-group-item"><strong>Дата заказа:</strong> {{ order.order_date|date:"d.m.Y H:i" }}</li>
+                <li class="list-group-item"><strong>Адрес доставки:</strong> {{ order.delivery_address }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="mb-3">Товары в заказе</h2>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle text-center">
+            <thead class="table-primary">
+                <tr>
+                    <th>Товар</th>
+                    <th>Количество</th>
+                    <th>Цена за единицу</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.orderdetails_set.all %}
+                <tr>
+                    <td>{{ item.product.title }}</td>
+                    <td>{{ item.amount }}</td>
+                    <td>{{ item.product.price }} ₽</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">Товары отсутствуют</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'order_list' %}" class="btn btn-secondary">Назад к списку заказов</a>
+    </div>
+</div>
+{% endblock %}

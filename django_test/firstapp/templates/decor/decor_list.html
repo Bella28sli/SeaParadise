@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between mb-3">
+        <h1>Все декоры</h1>
+        <a href="{% url 'decor_create' %}" class="btn btn-primary">Добавить декор</a>
+    </div>
+    <div class="row">
+        {% for decor in decors %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                {% if decor.product.photo %}
+                <img src="{{ decor.product.photo.url }}" class="card-img-top" alt="{{ decor.product.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ decor.product.title }}</h5>
+                    <p class="card-text"><strong>Материал:</strong> {{ decor.get_material_display }}</p>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a href="{% url 'decor_detail' decor.pk %}" class="btn btn-secondary btn-sm">Подробнее</a>
+                    <div>
+                        <a href="{% url 'decor_update' decor.pk %}" class="btn btn-warning btn-sm">Ред.</a>
+                        <a href="{% url 'decor_delete' decor.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Декоры не найдены.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

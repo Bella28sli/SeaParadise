@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% load static %}
+{% block title %}О нас – Sea Paradise{% endblock %}
+
+{% block content %}
+<h1 class="text-center mb-4 text-primary">О нас</h1>
+
+<div class="row align-items-center mb-5">
+  <div class="col-md-6">
+    <p class="lead">
+      <strong>Sea Paradise</strong> — это не просто магазин аквариумов и рыбок. Это проект о стиле, инновациях и смелом взгляде в будущее. 
+    </p>
+    <p>
+      Мы сознательно отказались от классических и устаревших решений. В нашем ассортименте вы не найдёте скучных моделей — 
+      только современные аквариумы, новейшие аксессуары и актуальный декор, который превращает ваш интерьер в произведение искусства.
+    </p>
+  </div>
+  <div class="col-md-6 text-center">
+    <img src="{% static 'images/about-modern-aquarium.jpg' %}" alt="Современный аквариум" class="img-fluid rounded shadow">
+  </div>
+</div>
+
+<div class="row mb-5">
+  <div class="col-md-6 text-center order-md-2">
+    <img src="{% static 'images/about-fish.jpg' %}" alt="Редкие и классические рыбки" class="img-fluid rounded shadow">
+  </div>
+  <div class="col-md-6 order-md-1">
+    <h3 class="text-primary">Аквариумное разнообразие</h3>
+    <p>
+      При этом мы остаёмся верны традициям аквариумистики. В нашем каталоге представлены как классические виды рыбок, 
+      так и редкие экземпляры для истинных ценителей. 
+    </p>
+    <p>
+      Мы предлагаем широкий выбор, чтобы каждый мог создать собственную экосистему — от уютного домашнего уголка до 
+      эксклюзивной дизайнерской композиции.
+    </p>
+  </div>
+</div>
+
+<div class="row mb-5">
+  <div class="col-md-6">
+    <h3 class="text-primary">Индивидуальные проекты</h3>
+    <p>
+      Для крупных клиентов у нас действует особая услуга — разработка уникальных проектов аквариумов "под ключ". 
+      Мы можем предложить аквариум, которого ещё нет в каталоге, и даже помочь с покупкой экзотических видов рыб. 
+    </p>
+    <p>
+      Sea Paradise — это про свободу выбора, новые идеи и возможность воплотить самые смелые аквариумные мечты.
+    </p>
+  </div>
+  <div class="col-md-6 text-center">
+    <img src="{% static 'images/about-custom.jpg' %}" alt="Индивидуальные проекты" class="img-fluid rounded shadow">
+  </div>
+</div>
+
+<div class="text-center mt-5">
+  <h4 class="text-primary">Sea Paradise — когда аквариум становится частью будущего.</h4>
+</div>
+{% endblock %}

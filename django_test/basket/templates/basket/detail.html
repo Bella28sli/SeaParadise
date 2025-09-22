@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+        
+    <h2 class="mb-4 text-center">Моя корзина</h2>
+
+    {% if basket %}
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена</th>
+                        <th>Количество</th>
+                        <th>Итого</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in basket %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    {% if item.product.image %}
+                                        <img src="{{ item.product.image.url }}" alt="{{ item.product.title }}" class="img-thumbnail me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                                    {% endif %}
+                                    <strong>{{ item.product.title }}</strong>
+                                </div>
+                            </td>
+                            <td>{{ item.price }} ₽</td>
+                            <td>
+                                <form method="post" action="{% url 'basket_add' item.product.id %}" class="d-flex justify-content-center">
+                                    {% csrf_token %}
+                                    <input type="number" name="count" value="{{ item.count }}" min="1" class="form-control w-50 me-2">
+                                    <input type="hidden" name="reload" value="true">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Обновить</button>
+                                </form>
+                            </td>
+                            <td><strong>{{ item.total_price }} ₽</strong></td>
+                            <td>
+                                <a href="{% url 'basket_remove' item.product.id %}" class="btn btn-sm btn-danger">Удалить</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <h4>Общая сумма: <span class="text-success">{{ basket.get_total_price }} ₽</span></h4>
+            <div>
+                <a href="{% url 'basket_clear' %}" class="btn btn-outline-danger me-2">Очистить корзину</a>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h4>Адрес доставки</h4>
+        <form method="post" action="{% url 'basket_buy' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <input type="text" name="delivery_address" class="form-control" placeholder="Введите адрес доставки" required>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Подтвердить заказ</button>
+        </form>
+
+    {% else %}
+        <div class="alert alert-info text-center">
+            Ваша корзина пуста!
+        </div>
+    {% endif %}
+    
+</div>
+{% endblock %}

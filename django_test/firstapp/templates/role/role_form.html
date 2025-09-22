@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>
+        {% if form.instance.pk %}
+            Изменить роль: {{ form.instance.title }}
+        {% else %}
+            Добавить новую роль
+        {% endif %}
+    </h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">
+            {% if form.instance.pk %}Сохранить{% else %}Создать{% endif %}
+        </button>
+    </form>
+
+    <a href="{% url 'role_list' %}" class="btn btn-secondary mt-3">Назад к списку ролей</a>
+</div>
+{% endblock %}

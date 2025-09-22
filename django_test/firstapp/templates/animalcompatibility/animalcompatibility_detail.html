@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header"><h2>Совместимость животных</h2></div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <strong>Животное 1:</strong>
+                    <a href="{% url 'product_detail' animal_compatibility.animal1.product.id %}">
+                        {{ animal_compatibility.animal1.product.title }}
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <strong>Животное 2:</strong>
+                    <a href="{% url 'product_detail' animal_compatibility.animal2.product.id %}">
+                        {{ animal_compatibility.animal2.product.title }}
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <strong>Совместимость:</strong> {{ animal_compatibility.get_compatibility_display }}
+                </li>
+            </ul>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+            <a href="{% url 'animalcompatibility_update' animal_compatibility.pk %}" class="btn btn-warning">Редактировать</a>
+            <a href="{% url 'animalcompatibility_delete' animal_compatibility.pk %}" class="btn btn-danger">Удалить</a>
+            <a href="{% url 'animalcompatibility_list' %}" class="btn btn-secondary">Назад к списку</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
